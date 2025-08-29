@@ -1,0 +1,19 @@
+SIMULATED STEPS IN HOSTING MY PORTFOLIO WEBSITE TO A VERIFIED SSL/TLS CERTIFICATE USING ACM AND ROUTE 53
+
+Chain of thought: S3 is the origin, holding the codebase. Then, CloudFront points to the S3 bucket with the codebase, and finally, a domain points to the CloudFront distribution, which in turn points to S3.
+
+STEP BY STEP PROCEDURE:
+
+1. Deployed my website codebase to S3, enabled static website, and attached S3 bucket policy to the permissions
+
+2. Created a CloudFront distribution and pointed it to my S3 bucket containing my static website codebase
+
+3. Got a domain from Namecheap
+
+4. Requested a certificate in Amazon Certificate Manager (ACM), got 4 nameservers to use for validating the domain I bought from Namecheap
+
+5. Created a hosted zone and record, enabled the alias, and pointed the alias to my CloudFront distribution
+
+6. Waited for the small deployment to be successful
+
+7. Tested the URL (https://www.nerdyll.site) and it worked.
